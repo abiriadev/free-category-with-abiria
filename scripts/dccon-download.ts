@@ -4,7 +4,11 @@ import { mkdir, writeFile } from 'node:fs/promises'
 async function downloadDcconImage(id: string) {
 	const url = `https://dcimg5.dcinside.com/dccon.php?no=${id}`
 
-	const res = await fetch(url)
+	const res = await fetch(url, {
+		headers: {
+			referer: `https://dccon.dcinside.com/`,
+		},
+	})
 	return res.arrayBuffer()
 }
 
