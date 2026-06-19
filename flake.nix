@@ -20,9 +20,14 @@
         devShells.default = mkShell {
           packages = [
             typst
+            tinymist
+            typstyle
             nodejs
             pnpm
+            roboto
+            just
           ];
+          TYPST_FONT_PATHS = "${roboto}/share/fonts";
         };
       }
     )
