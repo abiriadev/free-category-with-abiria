@@ -40,13 +40,17 @@
 #let olive = rgb("#556b2f")
 #let chocolate = rgb("#5c3a21")
 
+// edge는 거의 항상 화살표(->)를 그리므로 이를 기본값으로 둔다.
+// 다른 화살촉(=, ~>, => 등)이나 화살촉 없는 선이 필요하면 원본 fletcher.edge를 쓴다.
+#let edge = edge.with(marks: "->")
+
 // 합성 화살표를 두 색으로 반씩 나눠 칠하기 (앞쪽 절반 a, 뒤쪽 절반 b)
 // 그라데이션은 화살촉이 부분의 색을 따로 샘플링해 끝색이 어긋나므로,
 // 중간점에서 두 개의 단색 화살표로 쪼개서 그린다. (화살촉은 뒤쪽 색 b)
 #let split-edge(p, q, a, b, label, thickness: 0.8pt, ..opts) = {
   let m = p.zip(q).map(((x, y)) => (x + y) / 2)
-  edge(p, m, stroke: a + thickness)
-  edge(m, q, label, stroke: b + thickness, label-pos: 0, "->", ..opts)
+  fletcher.edge(p, m, stroke: a + thickness)
+  edge(m, q, label, stroke: b + thickness, label-pos: 0, ..opts)
 }
 
 // --- Helper function to showcase the colors ---
@@ -103,7 +107,7 @@
     #diagram({
       node((-1, 0), [#text(crimson)[$"dom"$]])
       node((1, 0), [#text(royal)[$"cod"$]])
-      edge((-1, 0), (1, 0), [#text(emerald)[$f$]], label-side: left, "->")
+      edge((-1, 0), (1, 0), [#text(emerald)[$f$]], label-side: left)
     })
   ]
 
@@ -130,10 +134,10 @@
       node((1, -1), [$bullet$])
       node((0, 0), [$bullet$])
       node((1, 0), [$bullet$])
-      edge((0, -1), (1, -1), "->", stroke: crimson + 1.6pt)
-      edge((1, -1), (1, 0), "->", stroke: royal + 1.6pt)
-      edge((0, -1), (0, 0), "->", stroke: emerald + 1.6pt)
-      edge((0, 0), (1, 0), "->", stroke: ochre + 1.6pt)
+      edge((0, -1), (1, -1), stroke: crimson + 1.6pt)
+      edge((1, -1), (1, 0), stroke: royal + 1.6pt)
+      edge((0, -1), (0, 0), stroke: emerald + 1.6pt)
+      edge((0, 0), (1, 0), stroke: ochre + 1.6pt)
     })
   ]
 ]
@@ -165,10 +169,10 @@
           node((1, -1), [#text(royal)[$H times H$]])
           node((-1, 1), [#text(crimson)[$G$]])
           node((1, 1), [#text(royal)[$H$]])
-          edge((-1, -1), (1, -1), [#text(emerald)[$f times f$]], label-side: left, stroke: emerald, "->")
-          edge((-1, -1), (-1, 1), [#text(crimson)[$dot_G$]], label-side: right, stroke: crimson, "->")
-          edge((1, -1), (1, 1), [#text(royal)[$dot_H$]], label-side: left, stroke: royal, "->")
-          edge((-1, 1), (1, 1), [#text(emerald)[$f$]], label-side: right, stroke: emerald, "->")
+          edge((-1, -1), (1, -1), [#text(emerald)[$f times f$]], label-side: left, stroke: emerald)
+          edge((-1, -1), (-1, 1), [#text(crimson)[$dot_G$]], label-side: right, stroke: crimson)
+          edge((1, -1), (1, 1), [#text(royal)[$dot_H$]], label-side: left, stroke: royal)
+          edge((-1, 1), (1, 1), [#text(emerald)[$f$]], label-side: right, stroke: emerald)
         },
       )
     ]
@@ -210,7 +214,7 @@ $
     #diagram({
       node((-1, 0), [$mark("dom"(f), tag: #<dom>, color: crimson)$])
       node((1, 0), [$mark("cod"(f), tag: #<cod>, color: royal)$])
-      edge((-1, 0), (1, 0), [#text(emerald)[$f$]], label-side: left, "->")
+      edge((-1, 0), (1, 0), [#text(emerald)[$f$]], label-side: left)
     })
 
     #annot(<dom>, pos: bottom + left)[#box(width: 10em)[화살표 $f$의 시작]]
@@ -220,7 +224,7 @@ $
     #diagram({
       node((-1, 0), [$mark(s(f), tag: #<s>, color: crimson)$])
       node((1, 0), [$mark(t(f), tag: #<t>, color: royal)$])
-      edge((-1, 0), (1, 0), [$mark(f, tag: #<f>, color: emerald)$], label-side: left, "->")
+      edge((-1, 0), (1, 0), [$mark(f, tag: #<f>, color: emerald)$], label-side: left)
     })
 
     #annot(<f>, pos: top)[간선]
@@ -265,13 +269,13 @@ quiver $Q = (V, E, s, t)$와 $Q' = (V', E', s', t')$에 대해 정점의 함수 
       node((0, 1), [#text(emerald)[$E'$]])
       node((1, 0), [#text(magenta)[$V$]])
       node((1, 1), [#text(magenta)[$V'$]])
-      edge((0, 0), (1, 0), [#text(royal)[$t$]], label-side: left, stroke: royal, "->")
-      edge((0, 0), (-1, 0), [#text(crimson)[$s$]], label-side: right, stroke: crimson, "->")
-      edge((0, 0), (0, 1), [#text(emerald)[$f_E$]], label-side: left, stroke: emerald, "->")
-      edge((0, 1), (-1, 1), [#text(crimson)[$s'$]], label-side: left, stroke: crimson, "->")
-      edge((0, 1), (1, 1), [#text(royal)[$t'$]], label-side: right, stroke: royal, "->")
-      edge((1, 0), (1, 1), [#text(magenta)[$f_V$]], label-side: left, stroke: magenta, "->")
-      edge((-1, 0), (-1, 1), [#text(magenta)[$f_V$]], label-side: right, stroke: magenta, "->")
+      edge((0, 0), (1, 0), [#text(royal)[$t$]], label-side: left, stroke: royal)
+      edge((0, 0), (-1, 0), [#text(crimson)[$s$]], label-side: right, stroke: crimson)
+      edge((0, 0), (0, 1), [#text(emerald)[$f_E$]], label-side: left, stroke: emerald)
+      edge((0, 1), (-1, 1), [#text(crimson)[$s'$]], label-side: left, stroke: crimson)
+      edge((0, 1), (1, 1), [#text(royal)[$t'$]], label-side: right, stroke: royal)
+      edge((1, 0), (1, 1), [#text(magenta)[$f_V$]], label-side: left, stroke: magenta)
+      edge((-1, 0), (-1, 1), [#text(magenta)[$f_V$]], label-side: right, stroke: magenta)
     })
   ]
 ]
@@ -292,11 +296,11 @@ quiver $Q = (V, E, s, t)$와 $Q' = (V', E', s', t')$에 대해 정점의 함수 
       node((0, -1), [#text(royal)[$B$]])
       node((-1, 0), [#text(crimson)[$f_V (A)$]])
       node((0, 0), [#text(royal)[$f_V (B)$]])
-      edge((-1, -1), (0, -1), [#text(emerald)[$e$]], label-side: left, stroke: emerald, name: <e>, "->")
-      edge((-1, 0), (0, 0), [#text(emerald)[$f_E (e)$]], label-side: right, stroke: emerald, name: <ee>, "->")
-      edge((-1, -1), (-1, 0), [#text(magenta)[$f_V$]], label-side: right, stroke: magenta, "~>")
-      edge((0, -1), (0, 0), [#text(magenta)[$f_V$]], label-side: left, stroke: magenta, "~>")
-      edge(
+      edge((-1, -1), (0, -1), [#text(emerald)[$e$]], label-side: left, stroke: emerald, name: <e>)
+      edge((-1, 0), (0, 0), [#text(emerald)[$f_E (e)$]], label-side: right, stroke: emerald, name: <ee>)
+      fletcher.edge((-1, -1), (-1, 0), [#text(magenta)[$f_V$]], label-side: right, stroke: magenta, "~>")
+      fletcher.edge((0, -1), (0, 0), [#text(magenta)[$f_V$]], label-side: left, stroke: magenta, "~>")
+      fletcher.edge(
         (rel: (0pt, -8pt), to: <e>),
         (rel: (0pt, +8pt), to: <ee>),
         [#text(emerald)[$f_E$]],
@@ -324,18 +328,18 @@ quiver $Q = (V, E, s, t)$와 $Q' = (V', E', s', t')$에 대해 정점의 함수 
     node((-1, 1), [#text(magenta)[$V''$]])
     node((0, 1), [#text(emerald)[$E''$]])
     node((1, 1), [#text(magenta)[$V''$]])
-    edge((1, -1), (1, 0), [#text(magenta)[$f_V$]], label-side: left, stroke: magenta, "->")
-    edge((1, 0), (1, 1), [#text(magenta)[$f'_V$]], label-side: left, stroke: magenta, "->")
-    edge((-1, -1), (-1, 0), [#text(magenta)[$f_V$]], label-side: right, stroke: magenta, "->")
-    edge((-1, 0), (-1, 1), [#text(magenta)[$f'_V$]], label-side: right, stroke: magenta, "->")
-    edge((0, -1), (0, 0), [#text(emerald)[$f_E$]], label-side: left, stroke: emerald, "->")
-    edge((0, 0), (0, 1), [#text(emerald)[$f'_E$]], label-side: left, stroke: emerald, "->")
-    edge((0, -1), (-1, -1), [#text(crimson)[$s$]], label-side: right, stroke: crimson, "->")
-    edge((0, -1), (1, -1), [#text(royal)[$t$]], label-side: left, stroke: royal, "->")
-    edge((0, 0), (1, 0), [#text(royal)[$t'$]], label-side: left, stroke: royal, "->")
-    edge((0, 0), (-1, 0), [#text(crimson)[$s'$]], label-side: right, stroke: crimson, "->")
-    edge((0, 1), (-1, 1), [#text(crimson)[$s'$]], label-side: left, stroke: crimson, "->")
-    edge((0, 1), (1, 1), [#text(royal)[$t'$]], label-side: right, stroke: royal, "->")
+    edge((1, -1), (1, 0), [#text(magenta)[$f_V$]], label-side: left, stroke: magenta)
+    edge((1, 0), (1, 1), [#text(magenta)[$f'_V$]], label-side: left, stroke: magenta)
+    edge((-1, -1), (-1, 0), [#text(magenta)[$f_V$]], label-side: right, stroke: magenta)
+    edge((-1, 0), (-1, 1), [#text(magenta)[$f'_V$]], label-side: right, stroke: magenta)
+    edge((0, -1), (0, 0), [#text(emerald)[$f_E$]], label-side: left, stroke: emerald)
+    edge((0, 0), (0, 1), [#text(emerald)[$f'_E$]], label-side: left, stroke: emerald)
+    edge((0, -1), (-1, -1), [#text(crimson)[$s$]], label-side: right, stroke: crimson)
+    edge((0, -1), (1, -1), [#text(royal)[$t$]], label-side: left, stroke: royal)
+    edge((0, 0), (1, 0), [#text(royal)[$t'$]], label-side: left, stroke: royal)
+    edge((0, 0), (-1, 0), [#text(crimson)[$s'$]], label-side: right, stroke: crimson)
+    edge((0, 1), (-1, 1), [#text(crimson)[$s'$]], label-side: left, stroke: crimson)
+    edge((0, 1), (1, 1), [#text(royal)[$t'$]], label-side: right, stroke: royal)
   }),
   좋은비유네요,
   [
@@ -377,7 +381,7 @@ $
   #diagram({
     node((-1, 0), [$mark(mark(bullet, tag: #<dom>, color: crimson), tag: #<ob1>, color: magenta)$])
     node((1, 0), [$mark(mark(bullet, tag: #<cod>, color: royal), tag: #<ob2>, color: magenta)$])
-    edge((-1, 0), (1, 0), [$mark(f, tag: #<f>, color: emerald)$], label-side: left, "->")
+    edge((-1, 0), (1, 0), [$mark(f, tag: #<f>, color: emerald)$], label-side: left)
   })
 
   #annot(<f>, pos: top, dy: -1em)[#box(width: 14em)[#term("morphism")[사상] $"Mor"$ = #term("edge")[간선] $E$]]
@@ -411,8 +415,8 @@ $
       node((1, -1), [$bullet$])
       node((-1, 0), [$bullet$])
       node((1, 0), [$bullet$])
-      edge((-1, -1), (0, -1), [#text(crimson)[$f$]], label-side: left, stroke: crimson, "->")
-      edge((0, -1), (1, -1), [#text(royal)[$g$]], label-side: left, stroke: royal, "->")
+      edge((-1, -1), (0, -1), [#text(crimson)[$f$]], label-side: left, stroke: crimson)
+      edge((0, -1), (1, -1), [#text(royal)[$g$]], label-side: left, stroke: royal)
       split-edge(
         (-1, 0),
         (1, 0),
@@ -422,8 +426,8 @@ $
         label-side: left,
       )
 
-      edge((-1, -1), (-1, 0), "=")
-      edge((1, -1), (1, 0), "=")
+      fletcher.edge((-1, -1), (-1, 0), "=")
+      fletcher.edge((1, -1), (1, 0), "=")
     })
   ]
 ]
@@ -446,7 +450,7 @@ $
       node((0, 0), [$bullet$])
       node((0, 1), [$bullet$])
       node((1, 1), [$bullet$])
-      edge((-1, 0), (0, 0), [#text(crimson)[$f$]], label-side: left, stroke: crimson, "->")
+      edge((-1, 0), (0, 0), [#text(crimson)[$f$]], label-side: left, stroke: crimson)
       split-edge(
         (0, 0),
         (1, 1),
@@ -463,8 +467,8 @@ $
         [$#text(royal)[$g$] #text(burnt-orange)[$compose$] #text(crimson)[$f$]$],
         label-side: right,
       )
-      edge((0, 1), (1, 1), [#text(emerald)[$h$]], label-side: right, stroke: emerald, "->")
-      edge((0, 0), (0, 1), [#text(royal)[$g$]], label-side: center, stroke: royal, "->")
+      edge((0, 1), (1, 1), [#text(emerald)[$h$]], label-side: right, stroke: emerald)
+      edge((0, 0), (0, 1), [#text(royal)[$g$]], label-side: center, stroke: royal)
     })
   ]
 ]
@@ -485,22 +489,22 @@ $
     #diagram({
       node((-1, 0), [$bullet$])
       node((1, 1), [$bullet$])
-      node((0, 0), [$A$])
-      node((0, 1), [$A$])
-      edge((0, 0), (0, 1), [$1_A$], label-side: center, "->")
-      edge((-1, 0), (0, 0), [$f$], label-side: left, "->")
-      edge((-1, 0), (0, 1), [$f$], label-side: right, "->")
-      edge((0, 1), (1, 1), [$g$], label-side: right, "->")
-      edge((0, 0), (1, 1), [$g$], label-side: left, "->")
+      node((0, 0), [#text(magenta)[$A$]])
+      node((0, 1), [#text(magenta)[$A$]])
+      edge((0, 0), (0, 1), [#text(slate)[$1_A$]], label-side: center, stroke: slate)
+      edge((-1, 0), (0, 0), [#text(crimson)[$f$]], label-side: left, stroke: crimson)
+      edge((-1, 0), (0, 1), [#text(crimson)[$f$]], label-side: right, stroke: crimson)
+      edge((0, 1), (1, 1), [#text(royal)[$g$]], label-side: right, stroke: royal)
+      edge((0, 0), (1, 1), [#text(royal)[$g$]], label-side: left, stroke: royal)
     })
   ]
 ]
 
-#text(magenta)[대상 $A$]의 #text(slate)[항등 사상 $1_A$]는 위 다이어그램을 가환하게 만드는 사상이에요.
+#text(magenta)[대상 $A$]의 #text(slate)[항등 사상 $1_A$]는 위 다이어그램을 가환하게 만드는 #text(emerald)[사상]이에요.
 
 == 범주의 예시: 모노이드
 
-범주의 예시를 살펴볼까요? #term("monoid")[모노이드]는 대상이 하나뿐인 범주에요.
+범주의 예시를 살펴볼까요? #term("monoid")[모노이드]는 #text(magenta)[대상]이 하나뿐인 #text(amethyst)[범주]에요.
 
 #box(width: 100%)[
   #v(16pt)
@@ -512,22 +516,38 @@ $
   #align(center)[
     // https://q.uiver.app/#r=typst&q=WzAsMSxbMCwwLCJidWxsZXQiXSxbMCwwLCJhIiwwLHsiYW5nbGUiOi05MH1dLFswLDAsImIiLDAseyJhbmdsZSI6OTB9XV0=
     #diagram({
-      node((0, 0), [$bullet$])
-      edge((0, 0), (0, 0), [$a$], label-side: left, "->", bend: 140deg, loop-angle: 180deg)
-      edge((0, 0), (0, 0), [$b$], label-side: left, "->", bend: 140deg, loop-angle: 0deg)
+      node((0, 0), [#text(magenta)[$bullet$]])
+      edge(
+        (0, 0),
+        (0, 0),
+        [#text(emerald)[$a$]],
+        label-side: left,
+        stroke: emerald,
+        bend: 140deg,
+        loop-angle: 180deg,
+      )
+      edge(
+        (0, 0),
+        (0, 0),
+        [#text(emerald)[$b$]],
+        label-side: left,
+        stroke: emerald,
+        bend: 140deg,
+        loop-angle: 0deg,
+      )
     })
   ]
 
   #v(16pt)
 ]
 
-집합 $M$ 위 $e$를 #term("identity")[항등원]으로 가지는 #term("binary operation")[이항 연산] $dot$이 부여된 모노이드는 범주 $({ bullet }, M, 0_bullet, 0_bullet, e, dot)$로 나타낼 수 있네요. 여기서 $0_bullet$은 모든 사상을 $bullet$에 대응시키는 상수함수에요.
+집합 #text(emerald)[$M$] 위 #text(slate)[$e$]를 #text(slate)[#term("identity")[항등원]]으로 가지는 #text(burnt-orange)[#term("binary operation")[이항 연산] $dot$ ]이 부여된 모노이드는 #text(amethyst)[범주] $(#text(magenta)[${ bullet }$], #text(emerald)[$M$], #text(crimson)[$0_bullet$], #text(royal)[$0_bullet$], #text(slate)[$e$], #text(burnt-orange)[$dot$])$로 나타낼 수 있어요. 여기서 $0_bullet$은 모든 #text(emerald)[사상]을 #text(magenta)[$bullet$]에 대응시키는 상수함수에요.
 
-$a$와 $b$의 #term("operation")[연산] $a dot b$는 #term("composition")[합성] $b compose a$로 나타낼 수 있겠네요.
+#text(emerald)[$a$]와 #text(emerald)[$b$]의 #term("operation")[연산] $#text(emerald)[$a$] #text(burnt-orange)[$dot$] #text(emerald)[$b$]$는 #text(burnt-orange)[#term("composition")[합성]] $#text(emerald)[$b$] #text(burnt-orange)[$compose$] #text(emerald)[$a$]$로 나타낼 수 있겠네요.
 
 == 범주의 예시: Quiv
 
-모든 quiver들은 quiver 준동형 사상과 함께 범주를 이뤄요! 이 범주를 $bold("Quiv")$라고 부를게요.
+모든 #text(magenta)[quiver]들은 #text(emerald)[quiver 준동형 사상]과 함께 #text(amethyst)[범주]를 이뤄요! 이 #text(amethyst)[범주]를 #text(amethyst)[$bold("Quiv")$]라고 부를게요.
 
 #wrap-content(
   stack(
@@ -543,21 +563,87 @@ $a$와 $b$의 #term("operation")[연산] $a dot b$는 #term("composition")[합�
         node((0, 0), [$mark(#text(royal, $Q'$), tag: #<q2>)$])
         node((-1, 1), [$mark(#text(crimson, $Q$), tag: #<q3>)$])
         node((0, 1), [$mark(#text(royal, $Q$), tag: #<q4>)$])
-        edge((-1, 0), (0, 0), [$mark((f_V, f_E), tag: #<f>, color: emerald)$], label-side: left, stroke: emerald, "->")
-        edge((-1, 1), (0, 1), [$mark((1, 1), tag: #<1>, color: slate)$], label-side: right, stroke: slate, "->")
+        edge((-1, 0), (0, 0), [$mark((f_V, f_E), tag: #<f>, color: emerald)$], label-side: left, stroke: emerald)
+        edge((-1, 1), (0, 1), [$mark((1, 1), tag: #<1>, color: slate)$], label-side: right, stroke: slate)
       })
       annot((<q1>, <q2>, <q3>, <q4>), dy: 1em, dx: 1.4em, leader-stroke: magenta)[#text(magenta)[#box(
         width: 6em,
       )[대상 = quiver]]]
-      annot(<f>, pos: top)[사상]
-      annot(<1>)[#box(width: 4em)[항등 사상]]
+      annot(<f>, pos: top)[#text(emerald)[사상]]
+      annot(<1>)[#text(slate)[#box(width: 4em)[항등 사상]]]
     },
   ),
   [
 
-    $bold("Quiv")$의 대상은 모든 quiver들이고, 사상은 quiver들 간 quiver 준동형 사상이에요.
+    #text(amethyst)[$bold("Quiv")$]의 #text(magenta)[대상]은 모든 #text(magenta)[quiver]들이고, #text(emerald)[사상]은 #text(magenta)[quiver]들 간 #text(emerald)[quiver 준동형 사상]이에요.
 
-    항등 사상은 항등함수로만 이루어진 $(1_V, 1_E)$가 되겠지요!
+    #text(slate)[항등 사상]은 #text(slate)[#term("identity function")[항등함수]]로만 이루어진 #text(slate)[$(1_V, 1_E)$]가 되겠지요!
   ],
   align: left,
 )
+
+== Quiver의 경로
+
+quiver 내 #text(emerald)[#term("edge")[간선]]들을 차례로 이어붙힌 #term("sequence")[열]을 #text(emerald)[#term("path")[경로]]라고 해요.
+
+// https://q.uiver.app/#r=typst&q=WzAsNSxbMCwwLCJidWxsZXQiXSxbMSwwLCJidWxsZXQiXSxbMiwwLCJidWxsZXQiXSxbMywwLCJidWxsZXQiXSxbNCwwLCJidWxsZXQiXSxbMCwxXSxbMSwyXSxbMiwzXSxbMyw0XV0=
+#diagram({
+  node((-2, 0), [$bullet$])
+  node((-1, 0), [$bullet$])
+  node((0, 0), [$bullet$])
+  node((1, 0), [$bullet$])
+  node((2, 0), [$bullet$])
+  edge((-2, 0), (-1, 0))
+  edge((-1, 0), (0, 0))
+  edge((0, 0), (1, 0))
+  edge((1, 0), (2, 0))
+})
+
+== 경로의 합성 대수
+
+#term("path")[경로] $#text(emerald)[$p$]$의 #text(royal)[끝]과 경로 $#text(royal)[$q$]$의 #text(crimson)[시작]이 같을 때, 둘을 차례로 이어붙여 새로운 경로 $#text(royal)[$q$] #text(emerald)[$p$]$를 만들 수 있어요. 이게 경로의 #term("composition")[합성]이에요.
+
+#v(10pt)
+
+#align(center)[
+  #diagram(
+    spacing: (1.5em, 2.6em),
+    {
+      let cr = text(rgb("#e7000b"), $bullet$)
+      let cy = text(rgb("#efb100"), $bullet$)
+      let cg = text(rgb("#00a63e"), $bullet$)
+      let cb = text(rgb("#155dfc"), $bullet$)
+      let cp = text(rgb("#9810fa"), $bullet$)
+
+      // 경로 p (초록)
+      node((-3.6, 0), [$#text(emerald)[$p$] :$])
+      node((-2, 0), cr)
+      node((-1, 0), cy)
+      node((0, 0), cg)
+      edge((-2, 0), (-1, 0))
+      edge((-1, 0), (0, 0))
+
+      // 경로 q (파랑)
+      node((1.4, 0), [$#text(royal)[$q$] :$])
+      node((3, 0), cg)
+      node((4, 0), cb)
+      node((5, 0), cp)
+      edge((3, 0), (4, 0))
+      edge((4, 0), (5, 0))
+
+      // 이어붙인 경로 qp
+      node((-3.6, 1), [$#text(royal)[$q$] #text(emerald)[$p$] :$])
+      node((-1, 1), cr)
+      node((0, 1), cy)
+      node((1, 1), cg)
+      node((2, 1), cb)
+      node((3, 1), cp)
+      edge((-1, 1), (0, 1))
+      edge((0, 1), (1, 1))
+      edge((1, 1), (2, 1))
+      edge((2, 1), (3, 1))
+    },
+  )
+
+  #text(0.8em, burnt-orange)[$p$의 끝 $=$ $q$의 시작 — 이 점 하나만 맞으면 합성이 정의돼요!]
+]
