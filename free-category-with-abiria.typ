@@ -2,9 +2,11 @@
 #import themes.simple: *
 // #import "@preview/fletcher:0.5.8" as fletcher: diagram, edge, node
 #import "@preview/rubby:0.10.2": get-ruby
-#import "@preview/mannot:0.3.3": annot, mark, markul
+#import "@preview/mannot:0.3.3": annot, mark, markhl, markrect, markul
 #import "@preview/wrap-it:0.1.1": wrap-content, wrap-top-bottom
 #import "@local/fletcher:0.5.9" as fletcher: diagram, edge, node
+#import "@preview/cetz:0.5.1"
+#import "@preview/pinit:0.2.2": *
 #import "./con.typ": *
 
 #show: simple-theme.with(aspect-ratio: "16-9")
@@ -36,18 +38,29 @@
 #let ochre = rgb("#b37d14")
 
 #let slate = rgb("#62748e")
-#let plum = rgb("#4a154b")
+#let plum = rgb("#751584")
 #let olive = rgb("#556b2f")
 #let chocolate = rgb("#5c3a21")
 
-#let cri(it) = text(crimson, it) //   시작 · 정의역 · dom
-#let roy(it) = text(royal, it) //     끝 · 공역 · cod
-#let eme(it) = text(emerald, it) //   사상 · 간선 · 화살표
-#let mag(it) = text(magenta, it) //   대상 · 정점
-#let sla(it) = text(slate, it) //     항등
+#let vivid-red = rgb("#ff1b1c")
+#let vivid-orange = rgb("#ff7700")
+#let vivid-yellow = rgb("#ffe033")
+#let vivid-green = rgb("#52c41a")
+#let cyan = rgb("#11afaf")
+#let vivid-blue = rgb("#1890ff")
+#let purple = rgb("#6a00ff")
+#let vivid-magenta = rgb("#eb2f96")
+
+#let cri(it) = text(crimson, it) //      정의역, 시작
+#let roy(it) = text(royal, it) //        공역, 끝
+#let mag(it) = text(magenta, it) //      대상, 정점
+#let eme(it) = text(emerald, it) //      사상, 간선, 화살표
+#let sla(it) = text(slate, it) //        항등
 #let bur(it) = text(burnt-orange, it) // 합성
-#let ame(it) = text(amethyst, it) //  범주
-#let och(it) = text(ochre, it) //     기타 강조
+#let ame(it) = text(amethyst, it) //     quiver, (비가환 포함) 다이어그램
+#let pur(it) = text(purple, it) //       범주, "가환"
+#let cya(it) = text(cyan, it) //          dual, opposite, contravariant
+#let och(it) = text(ochre, it) //        기타 강조
 
 // Set the default arrow style.
 // Use the original fletcher.edge for custom arrow marks such as =, ~>, =>, etc.
@@ -61,6 +74,13 @@
   fletcher.edge(p, m, stroke: a + thickness)
   edge(m, q, label, stroke: b + thickness, label-pos: 0, ..opts)
 }
+
+// Create a custom wrapper for CeTZ-like centering
+#let anc(name, pos: center + horizon, body) = box[
+  #body
+  // This drops the pin perfectly in the middle of the box's bounding area
+  #place(pos, pin(name))
+]
 
 // --- Helper function to showcase the colors ---
 #let color-box(name, clr) = [
@@ -86,10 +106,29 @@
   color-box("ochre", ochre),
 
   color-box("slate", slate), color-box("plum", plum), color-box("olive", olive), color-box("chocolate", chocolate),
+
+  color-box("vivid-red", vivid-red),
+  color-box("vivid-orange", vivid-orange),
+  color-box("vivid-yellow", vivid-yellow),
+  color-box("vivid-green", vivid-green),
+
+  color-box("cyan", cyan),
+  color-box("vivid-blue", vivid-blue),
+  color-box("purple", purple),
+  color-box("vivid-magenta", vivid-magenta),
 )
 
 // 용어: 한국어 뒤에 영어 원어를 작게 이탤릭으로. #term[정의역][domain] 처럼 쓴다.
 #let term(ko, en) = [#ko#text(0.8em, font: "Liberation Serif", style: "italic")[#en]]
+
+== CeTZ
+
+#cetz.canvas({
+  import cetz.draw: *
+
+  circle((0, 0))
+  line((0, 0), (1, 1))
+})
 
 #centered-slide()[
   #text(1.3em, weight: "semibold")[
@@ -126,11 +165,13 @@
   #eme[화살표]가 #cri[시작]하는 곳을 #cri[#term[정의역][domain]], #roy[끝]나는 곳을 #roy[#term[공역][codomain]]이라고 해요.
 
   #cri[정의역]과 #roy[공역]은 각 #eme[화살표]에 대해 #term[유일하게 존재][uniquely exists]해요.
+
+  #cri[시작]과 #roy[끝]은 세상의 기초를 이루는 가장 중요한 개념이네요. 이 둘이 뒤집히면 #cya[#term[쌍대][dual]] 세상이 만들어져요.
 ]
 
 == 가환하는 화살표
 
-같은 목적지에 가는 서로 다른 길을 갔을 때, 그 결과가 같다면 화살표가 #term[가환][commute]한다고 말해요.
+같은 목적지에 가는 서로 다른 길을 갔을 때, 그 결과가 같다면 화살표가 #pur[#term[가환][commute]]한다고 말해요.
 
 #box(width: 100%)[
   #place(right + horizon)[
@@ -152,11 +193,11 @@
   ]
 ]
 
-위 화살표들이 가환한다는 건 #cri[빨간색] 다음 #roy[파란색]을 #term[합성][compose]했을 때, #eme[초록색] 다음 #och[노란색]을 합성한 것과 같다는 말이네요!
+위 화살표들이 #pur[가환]한다는 건 #cri[빨간색] 다음 #roy[파란색]을 #term[합성][compose]했을 때, #eme[초록색] 다음 #och[노란색]을 합성한 것과 같다는 말이네요!
 
 == 가환하는 다이어그램의 예시
 
-함수 $#eme[$f$] : #cri[$G$] -> #roy[$H$]$가 #term[군][group] #cri[$(G, dot_G)$]에서 #roy[$(H, dot_H)$]로 가는 #term[군 준동형 사상][group homomorphism]이라는 말은 아래 다이어그램이 가환한다는 말이겠네요!
+함수 $#eme[$f$] : #cri[$G$] -> #roy[$H$]$가 #term[군][group] #cri[$(G, dot_G)$]에서 #roy[$(H, dot_H)$]로 가는 #eme[#term[군 준동형 사상][group homomorphism]]이라는 말은 아래 #ame[다이어그램]이 #pur[가환]한다는 말이겠네요!
 
 #box(width: 100%)[
   #place(left + horizon)[
@@ -189,11 +230,11 @@
   ]
 ]
 
-화살표 덩어리를 앞으로 #term[다이어그램][diagram]이라고 불러요.
+화살표 덩어리를 앞으로 #ame[#term[다이어그램][diagram]]이라고 불러요.
 
 == Quiver
 
-화살표 덩어리들은 #term[유향 그래프][directed graph]의 일종으로 볼 수 있어요. 이를 quiver라고 불러요.
+#ame[화살표 덩어리]들은 #term[유향 그래프][directed graph]의 일종으로 볼 수 있어요. 이를 #ame[quiver]라고 불러요.
 
 #v(12pt)
 
@@ -208,11 +249,11 @@ $
 
 #v(100pt)
 
-각 #eme[화살표]는 #eme[간선]이 되고, 각 화살표의 #cri[정의역]과 #roy[공역]은 각각 #cri[출발 정점 할당 함수 $s$]와 #roy[도착 정점 할당 함수 $t$]로 나타낼 수 있겠네요!
+각 #eme[화살표]는 #eme[간선]이 되고, 각 #eme[화살표]의 #cri[정의역]과 #roy[공역]은 각각 #cri[출발 정점 할당 함수 $s$]와 #roy[도착 정점 할당 함수 $t$]로 나타낼 수 있겠네요!
 
 == Quiver와 화살표
 
-왜 #cri[$s$]와 #roy[$t$]가 간선에 정점을 대응시키는 함수인지 알아볼까요?
+왜 #cri[$s$]와 #roy[$t$]가 #eme[간선]에 #mag[정점]을 대응시키는 함수인지 알아볼까요?
 
 #box(width: 100%)[
   #place(left + horizon)[
@@ -247,14 +288,103 @@ $
 
 아까 본 #cri[정의역], #roy[공역]이랑 똑같이 생겼네요!
 
+== 반대 quiver
+
+#cya[#term[반대 quiver][opposite quiver]]는 모든 #eme[간선]의 방향이 #cya[뒤집힌] quiver에요.
+
+#grid(
+  columns: (1fr, 1fr),
+  align: (horizon + center, horizon + center),
+)[
+  #diagram({
+    node(
+      enclose: ((-1, -1), (1, -1)),
+      align(left, move(dx: -2.5em, ame[$Q$])),
+      extrude: 2,
+      stroke: (paint: amethyst.lighten(80%), thickness: 2pt, dash: "dashed"),
+    )
+    node(
+      enclose: ((-1, 1), (1, 1)),
+      align(left, move(dx: -2.5em, cya[$Q^"op"$])),
+      extrude: 2,
+      stroke: (paint: cyan.lighten(80%), thickness: 2pt, dash: "dashed"),
+    )
+
+    node((-1, -1), cri[$A$])
+    node((1, -1), roy[$B$])
+    node((-1, 1), roy[$A$])
+    node((1, 1), cri[$B$])
+
+    edge((-1, -1), (1, -1), eme[$f$], stroke: emerald)
+    edge((1, 1), (-1, 1), cya[$f^"op"$], label-side: left, stroke: cyan)
+
+    fletcher.edge((-1, -1), (1, 1), cri[$"dom"(f)$], stroke: crimson, label-side: right, label-pos: 10%, "<..>")
+    fletcher.edge((1, -1), (-1, 1), roy[$"cod"(f)$], stroke: royal, label-side: left, label-pos: 10%, "<..>")
+  })
+][
+  #wrap-content(align: left + bottom, 물음표)[
+    quiver $Q$에서 #eme[$f$]가 #cri[$A$]에서 #cri[출발]해 #roy[$B$]에 #roy[도착]하는 간선이라면, #cya[반대 quiver $Q^"op"$]에서는 #roy[$B$]에서 #cri[출발]해 #cri[$A$]로 #roy[끝]나는 간선 #cya[$f^"op"$]가 되어요.
+  ]
+]
+
+#pagebreak()
+
+즉, #cya[반대 quiver]에서는 각 #eme[간선]의 #cri[시작 정점]과 #roy[끝 정점]이 서로 정확하게 #cya[뒤바뀌어요].
+
+$
+  #ame[$Q$] = (
+    #mag[$V$],
+    #eme[$E$],
+    #anc("s", pos: bottom + center, cri[$s$]),
+    #anc("t", pos: bottom + center, roy[$t$])
+  )
+$
+
+#v(2em)
+
+$
+  #cya[$Q^"op"$] = (
+    #mag[$V$],
+    #eme[$E$],
+    #anc("t-op", pos: top + center, roy[$t$]),
+    #anc("s-op", pos: top + center, cri[$s$])
+  )
+$
+
+#pinit-fletcher-edge(
+  fletcher,
+  "s",
+  end: "s-op",
+  (0, 0),
+  (1, 1),
+  [#cri[시작]이 #roy[끝]으로],
+  "->",
+  stroke: crimson,
+  label-size: 0.6em,
+)
+
+#pinit-fletcher-edge(
+  fletcher,
+  "t",
+  end: "t-op",
+  (0, 0),
+  (-1, 1),
+  [#roy[끝]이 #cri[시작]으로],
+  "->",
+  stroke: royal,
+  label-size: 0.6em,
+)
+
+#ame[원래]의 #cri[시작 정점 할당 함수]를 #cya[새로운] #roy[끝 정점 할당 함수]로 쓰고, #ame[원래]의 #roy[끝 정점 할당 함수]를 #cya[새] #cri[시작 정점 할당 함수]로 쓰면 #cya[반대 quiver]가 뚝딱이네요!
+
 == Quiver 준동형 사상
 
 #wrap-content(
   image("./img/quiver-morph-ppap.png", width: 10cm),
   [
-    quiver는 화살표 덩어리지만, quiver들 간 화살표도 생각해 볼 수 있지요!
+    #ame[quiver]는 화살표 덩어리지만, #eme[quiver들 간 화살표]도 생각해 볼 수 있지요!
 
-    두 quiver들 간 #term[구조를 보존][preserves structure]하는 화살표를 #term[quiver 준동형 사상][quiver homomorphism]이라고 불러요.
+    두 quiver들 간 #term[구조를 보존][preserves structure]하는 #eme[화살표]를 #eme[#term[quiver 준동형 사상][quiver homomorphism]]이라고 불러요.
 
     quiver 준동형 사상 $f$는 #mag[정점]의 대응 #mag[$f_V$]와 #eme[간선]의 대응 #eme[$f_E$]로 이루어져요.
   ],
@@ -263,7 +393,7 @@ $
 
 == 다이어그램으로 보는 quiver 준동형 사상
 
-quiver $Q = (V, E, s, t)$와 $Q' = (V', E', s', t')$에 대해 정점의 함수 #mag[$f_V : V -> V'$], 간선의 함수 #eme[$f_E : E -> E'$]를 생각했을 때, $(#mag[$f_V$], #eme[$f_E$]) : Q -> Q'$가 quiver 준동형 사상이라는 것은 아래 다이어그램이 가환한다는 뜻이에요!
+#ame[quiver] $Q = (V, E, s, t)$와 $Q' = (V', E', s', t')$에 대해 #mag[정점]의 함수 #mag[$f_V : V -> V'$], #eme[간선]의 함수 #eme[$f_E : E -> E'$]를 생각했을 때, $(#mag[$f_V$], #eme[$f_E$]) : Q -> Q'$가 quiver 준동형 사상이라는 것은 아래 다이어그램이 가환한다는 뜻이에요!
 
 #box(width: 100%)[
   #place(right + horizon)[
@@ -353,20 +483,20 @@ quiver $Q = (V, E, s, t)$와 $Q' = (V', E', s', t')$에 대해 정점의 함수 
   }),
   좋은비유네요,
   [
-    두 quiver 준동형 사상 $(#mag[$f_V$], #eme[$f_E$])$, $(#mag[$f'_V$], #eme[$f'_E$])$의 #term[합성][composition]은 각 함수끼리 합성한 $(#mag[$f'_V compose f_V$], #eme[$f'_E compose f_E$])$로 정의돼요.
+    두 quiver 준동형 사상 $(#mag[$f_V$], #eme[$f_E$])$, $(#mag[$f'_V$], #eme[$f'_E$])$의 #bur[#term[합성][composition]]은 각 함수끼리 #bur[합성]한 $(#mag[$f'_V compose f_V$], #eme[$f'_E compose f_E$])$로 정의돼요.
 
-    안쪽의 사각형이 가환하니 바깥 사각형도 가환해요. 즉, 두 quiver 준동형 사상의 합성은 또다시 quiver 준동형 사상이네요!
+    안쪽의 사각형이 가환하니 바깥 사각형도 가환해요. 즉, 두 quiver 준동형 사상의 #bur[합성]은 또다시 quiver 준동형 사상이네요!
   ],
 )
 
 == 범주
 
-#ame[#term[범주][category]]는 #eme[#term[사상][morphism]]의 #bur[#term[합성][composition]]을 갖춘 quiver를 말해요.
+#pur[#term[범주][category]]는 #eme[#term[사상][morphism]]의 #bur[#term[합성][composition]]을 갖춘 #ame[quiver]를 말해요.
 
 #v(12pt)
 
 $
-  mark(C, tag: #<C>, color: amethyst) = (mark("Ob", tag: #<Ob>, color: magenta), mark("Mor", tag: #<Mor>, color: emerald), mark("dom", tag: #<dom>, color: crimson), mark("cod", tag: #<cod>, color: royal), mark(1, tag: #<1>, color: slate), mark(compose, tag: #<o>, color: #burnt-orange))
+  mark(C, tag: #<C>, color: purple) = (mark("Ob", tag: #<Ob>, color: magenta), mark("Mor", tag: #<Mor>, color: emerald), mark("dom", tag: #<dom>, color: crimson), mark("cod", tag: #<cod>, color: royal), mark(1, tag: #<1>, color: slate), mark(compose, tag: #<o>, color: #burnt-orange))
   #annot(<C>, pos: top)[#term[범주][category]]
   #annot(<Ob>, dx: -10em, dy: 1em, leader-connect: "elbow")[#term[대상][object]의 집합]
   #annot(<Mor>, dx: -10em, dy: 3em, leader-connect: "elbow")[#term[사상][morphism]의 집합]
@@ -378,7 +508,7 @@ $
 
 == 범주도 quiver야 quiver!
 
-#eme[#term[간선][edge]]에서 #eme[#term[사상][morphism]] 등으로 용어가 조금 바뀌었지만, 우리가 잘 아는 quiver랑 구조가 똑같아요.
+#eme[#term[간선][edge]]에서 #eme[#term[사상][morphism]] 등으로 용어가 조금 바뀌었지만, 우리가 잘 아는 #ame[quiver]랑 구조가 똑같아요.
 
 #v(32pt)
 
@@ -399,18 +529,16 @@ $
   #annot(<dom>, pos: bottom + left, dx: -2em)[#box[사상 $f$의 정의역 $"dom"(f)$] #box[\= 간선 $f$의 출발 정점 $s(f)$]]
   #annot(<cod>, pos: bottom + right, dx: 2em)[#box[사상 $f$의 공역 $"cod"(f)$] #box[\= 간선 $f$의 도착 정점 $t(f)$]]
 
-  #annot((<ob1>, <ob2>), pos: bottom + right, dy: 3em)[#box(width: 12em)[#term(
-      "object",
-    )[대상] $"Ob"$ \= #term(
-      "vertex",
-    )[정점] $V$]]
+  #annot((<ob1>, <ob2>), pos: bottom + right, dy: 3em)[#box(
+    width: 12em,
+  )[#term[대상][object] $"Ob"$ \= #term[정점][vertex] $V$]]
 
   #v(-100pt)
 ]
 
 == 사상의 합성
 
-#ame[범주]에서 #eme[#term[사상][morphism]]의 #bur[#term[합성][composition]]이란, #roy[끝]과 #cri[시작]이 겹치는 두 #eme[화살표]를 하나의 화살표로 만들어주는 #bur[#term[대응][partial function]]이에요.
+#pur[범주]에서 #eme[#term[사상][morphism]]의 #bur[#term[합성][composition]]이란, #roy[끝]과 #cri[시작]이 겹치는 두 #eme[화살표]를 하나의 #eme[화살표]로 만들어주는 #bur[#term[대응][partial function]]이에요.
 
 #box(width: 100%)[
   #place(bottom)[
@@ -446,7 +574,7 @@ $
 
 == 범주 내 합성의 결합성
 
-좋은 범주가 되려면, #bur[#term[합성][composition]]이 정의되는 상황에서 #term[결합법칙][associativity]을 만족해야 해요.
+좋은 #pur[범주]가 되려면, #bur[#term[합성][composition]]이 정의되는 상황에서 #term[결합법칙][associativity]을 만족해야 해요.
 
 #box(width: 100%)[
   #place(right + top)[
@@ -483,7 +611,7 @@ $
   ]
 ]
 
-위 다이어그램이 가환한다는 말로 대신할 수 있겠네요!
+위 #ame[다이어그램]이 #pur[가환]한다는 말로 대신할 수 있겠네요!
 
 == 항등 사상
 
@@ -510,11 +638,11 @@ $
   ]
 ]
 
-#mag[대상 $A$]의 #sla[항등 사상 $1_A$]는 위 다이어그램을 가환하게 만드는 #eme[사상]이에요.
+#mag[대상 $A$]의 #sla[항등 사상 $1_A$]는 위 #ame[다이어그램]을 #pur[가환]하게 만드는 #eme[사상]이에요.
 
 == 범주의 예시: 모노이드
 
-범주의 예시를 살펴볼까요? #term[모노이드][monoid]는 #mag[대상]이 하나뿐인 #ame[범주]에요.
+#pur[범주]의 예시를 살펴볼까요? #term[모노이드][monoid]는 #mag[대상]이 하나뿐인 #pur[범주]에요.
 
 #box(width: 100%)[
   #v(16pt)
@@ -551,13 +679,13 @@ $
   #v(16pt)
 ]
 
-집합 #eme[$M$] 위 #sla[$e$]를 #sla[#term[항등원][identity]]으로 가지는 #bur[#term[이항 연산][binary operation] $dot$ ]이 부여된 모노이드는 #ame[범주] $(#mag[${ bullet }$], #eme[$M$], #cri[$0_bullet$], #roy[$0_bullet$], #sla[$e$], #bur[$dot$])$로 나타낼 수 있어요. 여기서 $0_bullet$은 모든 #eme[사상]을 #mag[$bullet$]에 대응시키는 상수함수에요.
+집합 #eme[$M$] 위 #sla[$e$]를 #sla[#term[항등원][identity]]으로 가지는 #bur[#term[이항 연산][binary operation] $dot$ ]이 부여된 모노이드는 #pur[범주] $(#mag[${ bullet }$], #eme[$M$], #cri[$0_bullet$], #roy[$0_bullet$], #sla[$e$], #bur[$dot$])$로 나타낼 수 있어요. 여기서 $0_bullet$은 모든 #eme[사상]을 #mag[$bullet$]에 대응시키는 상수함수에요.
 
 #eme[$a$]와 #eme[$b$]의 #term[연산][operation] $#eme[$a$] #bur[$dot$] #eme[$b$]$는 #bur[#term[합성][composition]] $#eme[$b$] #bur[$compose$] #eme[$a$]$로 나타낼 수 있겠네요.
 
 == 범주의 예시: Quiv
 
-모든 #mag[quiver]들은 #eme[quiver 준동형 사상]과 함께 #ame[범주]를 이뤄요! 이 #ame[범주]를 #ame[$bold("Quiv")$]라고 부를게요.
+모든 #mag[quiver]들은 #eme[quiver 준동형 사상]과 함께 #pur[범주]를 이뤄요! 이 #pur[범주]를 #ame[$bold("Quiv")$]라고 부를게요.
 
 #wrap-content(
   stack(
@@ -592,68 +720,148 @@ $
   align: left,
 )
 
+== 함자
+
+#wrap-content(
+  image("./img/functor-ppap.png", width: 10cm),
+  [
+    모든 #pur[범주]는 럭키 #ame[quiver]에 지나지 않아요.
+
+    당연히 #pur[범주]들도 #eme[quiver 준동형 사상]을 가지지요. 다만, 이중 #pur[범주]의 #eme[사상]의 #bur[합성] 구조를 #term[보존][preserves]하는 특별한 #eme[quiver 준동형 사상]을 #eme[#term[함자][functor]]라고 불러요!
+
+    #eme[quiver 준동형 사상]이니 #eme[함자 $F$]는 #mag[대상]의 대응 #mag[$F_"Ob"$]와 #eme[사상]의 대응 #eme[$F_"Mor"$]로 이루어지겠군요.
+  ],
+  align: right,
+)
+
+== 함자가 보존하는 성질
+
+#eme[함자]는 #pur[범주]의 #sla[항등 사상]을 보존해요.
+
+#grid(
+  columns: (1fr, 1fr),
+  align: (center, left)
+)[
+  // https://q.uiver.app/#r=typst&q=WzAsNCxbMCwwLCJcIk9iXCJfQyJdLFsxLDAsIlwiTW9yXCJfQyJdLFswLDEsIlwiT2JcIl9EIl0sWzEsMSwiXCJNb3JcIl9EIl0sWzAsMSwiMV9DIl0sWzEsMywiRl9cIk1vclwiIl0sWzIsMywiMV9EIiwyXSxbMCwyLCJGX1wiT2JcIiIsMl1d
+  #diagram({
+    node((0, 0), [$"Ob"_C$])
+    node((1, 0), [$"Mor"_C$])
+    node((0, 1), [$"Ob"_D$])
+    node((1, 1), [$"Mor"_D$])
+    edge((0, 0), (1, 0), [$1_C$], label-side: left)
+    edge((1, 0), (1, 1), [$F_"Mor"$], label-side: left)
+    edge((0, 1), (1, 1), [$1_D$], label-side: right)
+    edge((0, 0), (0, 1), [$F_"Ob"$], label-side: right)
+  })
+][
+  #wrap-content(에휴쓰, align: bottom + right)[
+    $F$가 범주 $C$에서 $D$로 가는 함자일 때, $C$에서 대상 $A$의 항등 사상이라면 $F$에 의해 대응된 결과도 $F_"Ob" (A)$의 항등 사상이라는 소리지요.
+    \
+    즉, 왼쪽 다이어그램이 가환하겠네요!
+  ]
+]
+
 == Quiver의 경로
 
-quiver 내 #eme[#term[간선][edge]]들을 차례로 이어붙힌 #term[열][sequence]을 #eme[#term[경로][path]]라고 해요.
+#box(width: 100%)[
+  #place(horizon + right, 얼탱)
 
-// https://q.uiver.app/#r=typst&q=WzAsNSxbMCwwLCJidWxsZXQiXSxbMSwwLCJidWxsZXQiXSxbMiwwLCJidWxsZXQiXSxbMywwLCJidWxsZXQiXSxbNCwwLCJidWxsZXQiXSxbMCwxXSxbMSwyXSxbMiwzXSxbMyw0XV0=
-#diagram({
-  node((-2, 0), [$bullet$])
-  node((-1, 0), [$bullet$])
-  node((0, 0), [$bullet$])
-  node((1, 0), [$bullet$])
-  node((2, 0), [$bullet$])
-  edge((-2, 0), (-1, 0))
-  edge((-1, 0), (0, 0))
-  edge((0, 0), (1, 0))
-  edge((1, 0), (2, 0))
-})
+  quiver 내 #eme[#term[간선][edge]]들을 차례로 이어붙힌 #term[열][sequence]을 #eme[#term[경로][path]]라고 해요.
+
+  #v(20pt)
+
+  #align(center)[
+    // https://q.uiver.app/#r=typst&q=WzAsNSxbMCwwLCJidWxsZXQiXSxbMSwwLCJidWxsZXQiXSxbMiwwLCJidWxsZXQiXSxbMywwLCJidWxsZXQiXSxbNCwwLCJidWxsZXQiXSxbMCwxXSxbMSwyXSxbMiwzXSxbMyw0XV0=
+    #diagram({
+      node((-2, 0), mag[$bullet$])
+      node((-1, 0), mag[$bullet$])
+      node((0, 0), mag[$bullet$])
+      node((1, 0), mag[$bullet$])
+      node((2, 0), mag[$bullet$])
+      edge((-2, 0), (-1, 0), stroke: emerald)
+      edge((-1, 0), (0, 0), stroke: emerald)
+      edge((0, 0), (1, 0), stroke: emerald)
+      edge((1, 0), (2, 0), stroke: emerald)
+    })
+  ]
+
+  #v(20pt)
+
+  위 경로는 길이가 $4$인 #eme[경로]에요. #eme[경로]는 #cri[시작]과 #roy[끝점]이 있지요.
+
+  #v(20pt)
+
+  #align(center)[
+    #diagram({
+      node((0, 0), mag[$bullet$])
+    })
+  ]
+
+  #v(20pt)
+
+  모든 #mag[정점]은 사실상 #sla[길이가 $0$]인 #eme[경로]에 #term[일대일][one-to-one]로 대응되겠군요.
+]
 
 == 경로의 합성 대수
 
-#term[경로][path] $#eme[$p$]$의 #roy[끝]과 경로 $#roy[$q$]$의 #cri[시작]이 같을 때, 둘을 차례로 이어붙여 새로운 경로 $#roy[$q$] #eme[$p$]$를 만들 수 있어요. 이게 경로의 #term[합성][composition]이에요.
+#eme[#term[경로][path]] $#cri[$p$]$의 #roy[끝]과 경로 $#roy[$q$]$의 #cri[시작]이 같을 때, 둘을 차례로 이어붙여 새로운 #eme[경로] $#cri[$p$] #bur[$multimap.double$] #roy[$q$]$를 만들 수 있어요. 이를 #bur[#term[경로의 합성][path composition]]이라 불러요.
 
-#v(10pt)
+#v(12pt)
 
-#align(center)[
-  #diagram(
-    spacing: (1.5em, 2.6em),
-    {
-      let cr = text(rgb("#e7000b"), $bullet$)
-      let cy = text(rgb("#efb100"), $bullet$)
-      let cg = text(rgb("#00a63e"), $bullet$)
-      let cb = text(rgb("#155dfc"), $bullet$)
-      let cp = text(rgb("#9810fa"), $bullet$)
+#box(width: 100%)[
+  #place(horizon + left)[
+    #ㄹㅇ
+  ]
 
-      // 경로 p (초록)
-      node((-3.6, 0), [$#eme[$p$] :$])
-      node((-2, 0), cr)
-      node((-1, 0), cy)
-      node((0, 0), cg)
-      edge((-2, 0), (-1, 0))
-      edge((-1, 0), (0, 0))
+  #align(center)[
+    #diagram(
+      spacing: (1.5em, 2.6em),
+      {
+        let cr = text(rgb("#e7000b"), $bullet$)
+        let cy = text(rgb("#efb100"), $bullet$)
+        let cg = text(rgb("#00a63e"), $bullet$)
+        let cb = text(rgb("#155dfc"), $bullet$)
+        let cp = text(rgb("#9810fa"), $bullet$)
 
-      // 경로 q (파랑)
-      node((1.4, 0), [$#roy[$q$] :$])
-      node((3, 0), cg)
-      node((4, 0), cb)
-      node((5, 0), cp)
-      edge((3, 0), (4, 0))
-      edge((4, 0), (5, 0))
+        // path p
+        node((-1, -0.4), cri[$p$])
+        node((-2, 0), cr)
+        node((-1, 0), cy)
+        node((0, 0), cg)
+        edge((-2, 0), (-1, 0), stroke: crimson)
+        edge((-1, 0), (0, 0), stroke: crimson)
 
-      // 이어붙인 경로 qp
-      node((-3.6, 1), [$#roy[$q$] #eme[$p$] :$])
-      node((-1, 1), cr)
-      node((0, 1), cy)
-      node((1, 1), cg)
-      node((2, 1), cb)
-      node((3, 1), cp)
-      edge((-1, 1), (0, 1))
-      edge((0, 1), (1, 1))
-      edge((1, 1), (2, 1))
-      edge((2, 1), (3, 1))
-    },
-  )
+        // node((0.5, 0), bur[$multimap.double$])
 
-  #text(0.8em, burnt-orange)[$p$의 끝 $=$ $q$의 시작 — 이 점 하나만 맞으면 합성이 정의돼요!]
+        // path q
+        node((2, -0.4), roy[$q$])
+        node((1, 0), cg)
+        node((2, 0), cb)
+        node((3, 0), cp)
+        edge((1, 0), (2, 0), stroke: royal)
+        edge((2, 0), (3, 0), stroke: royal)
+
+        // composition p o-o q
+        node((0.5, 0.6), [$#cri[$p$] #bur[$multimap.double$] #roy[$q$]$])
+        node((-1.5, 1), cr)
+        node((-0.5, 1), cy)
+        node((0.5, 1), cg)
+        node((1.5, 1), cb)
+        node((2.5, 1), cp)
+        edge((-1.5, 1), (-0.5, 1), stroke: crimson)
+        edge((-0.5, 1), (0.5, 1), stroke: crimson)
+        edge((0.5, 1), (1.5, 1), stroke: royal)
+        edge((1.5, 1), (2.5, 1), stroke: royal)
+
+        fletcher.edge((-1, 0.3), (-0.5, 0.7), "=>")
+        fletcher.edge((2, 0.3), (1.5, 0.7), "=>")
+      },
+    )
+  ]
 ]
+
+#v(12pt)
+
+#cri[시작]과 #roy[끝]이 같아야 합쳐진다니, #eme[사상]의 #bur[합성]을 너무 닮았네요!
+
+== 자유 범주
