@@ -88,6 +88,9 @@
   #strong(name)
 ]
 
+#let cnt(content) = align(center, content)
+#let cnt-diagram(..args) = cnt(diagram(..args))
+
 == Palette Preview
 
 #grid(
@@ -151,14 +154,12 @@
 
   #v(8pt)
 
-  #align(center)[
-    // https://q.uiver.app/#r=typst&q=WzAsMixbMCwwLCJcImRvbVwiIl0sWzIsMCwiXCJjb2RcIiJdLFswLDEsImYiXV0=
-    #diagram({
-      node((-1, 0), [#cri[$"dom"$]])
-      node((1, 0), [#roy[$"cod"$]])
-      edge((-1, 0), (1, 0), [#eme[$f$]], label-side: left)
-    })
-  ]
+  // https://q.uiver.app/#r=typst&q=WzAsMixbMCwwLCJcImRvbVwiIl0sWzIsMCwiXCJjb2RcIiJdLFswLDEsImYiXV0=
+  #cnt-diagram({
+    node((-1, 0), [#cri[$"dom"$]])
+    node((1, 0), [#roy[$"cod"$]])
+    edge((-1, 0), (1, 0), [#eme[$f$]], label-side: left)
+  })
 
   #v(8pt)
 
@@ -178,19 +179,17 @@
     #그런가
   ]
 
-  #align(center)[
-    // https://q.uiver.app/#r=typst&q=WzAsNCxbMCwwLCJidWxsZXQiXSxbMSwwLCJidWxsZXQiXSxbMCwxLCJidWxsZXQiXSxbMSwxLCJidWxsZXQiXSxbMCwxLCIiLDAseyJjb2xvdXIiOlswLDYwLDYwXX1dLFsxLDMsIiIsMCx7ImNvbG91ciI6WzI0MCw2MCw2MF19XSxbMCwyLCIiLDIseyJjb2xvdXIiOlsxMjAsNjAsNjBdfV0sWzIsMywiIiwyLHsiY29sb3VyIjpbNjAsNjAsNjBdfV1d
-    #diagram({
-      node((0, -1), [$bullet$])
-      node((1, -1), [$bullet$])
-      node((0, 0), [$bullet$])
-      node((1, 0), [$bullet$])
-      edge((0, -1), (1, -1), stroke: crimson + 1.6pt)
-      edge((1, -1), (1, 0), stroke: royal + 1.6pt)
-      edge((0, -1), (0, 0), stroke: emerald + 1.6pt)
-      edge((0, 0), (1, 0), stroke: ochre + 1.6pt)
-    })
-  ]
+  // https://q.uiver.app/#r=typst&q=WzAsNCxbMCwwLCJidWxsZXQiXSxbMSwwLCJidWxsZXQiXSxbMCwxLCJidWxsZXQiXSxbMSwxLCJidWxsZXQiXSxbMCwxLCIiLDAseyJjb2xvdXIiOlswLDYwLDYwXX1dLFsxLDMsIiIsMCx7ImNvbG91ciI6WzI0MCw2MCw2MF19XSxbMCwyLCIiLDIseyJjb2xvdXIiOlsxMjAsNjAsNjBdfV0sWzIsMywiIiwyLHsiY29sb3VyIjpbNjAsNjAsNjBdfV1d
+  #cnt-diagram({
+    node((0, -1), [$bullet$])
+    node((1, -1), [$bullet$])
+    node((0, 0), [$bullet$])
+    node((1, 0), [$bullet$])
+    edge((0, -1), (1, -1), stroke: crimson + 1.6pt)
+    edge((1, -1), (1, 0), stroke: royal + 1.6pt)
+    edge((0, -1), (0, 0), stroke: emerald + 1.6pt)
+    edge((0, 0), (1, 0), stroke: ochre + 1.6pt)
+  })
 ]
 
 위 화살표들이 #pur[가환]한다는 건 #cri[빨간색] 다음 #roy[파란색]을 #term[합성][compose]했을 때, #eme[초록색] 다음 #och[노란색]을 합성한 것과 같다는 말이네요!
@@ -210,7 +209,7 @@
     #듀
   ]
 
-  #align(center)[
+  #cnt[
     #scale(x: 80%, y: 80%, reflow: true)[
       // https://q.uiver.app/#r=typst&q=WzAsNCxbMCwwLCJHIHRpbWVzIEciXSxbMiwwLCJIIHRpbWVzIEgiXSxbMCwyLCJHIl0sWzIsMiwiSCJdLFswLDEsImYgdGltZXMgZiJdLFsxLDMsImRvdF9IIl0sWzAsMiwiZG90X0ciLDJdLFsyLDMsImYiLDJdXQ==
       #diagram(
@@ -260,7 +259,7 @@ $
     #메롱
   ]
 
-  #align(center)[
+  #cnt[
     // https://q.uiver.app/#r=typst&q=WzAsMixbMCwwLCJcImRvbVwiIl0sWzIsMCwiXCJjb2RcIiJdLFswLDEsImYiXV0=
     #diagram({
       node((-1, 0), [$mark("dom"(f), tag: #<dom>, color: crimson)$])
@@ -294,7 +293,7 @@ $
 
 #grid(
   columns: (1fr, 1fr),
-  align: (horizon + center, horizon + center),
+  align: (horizon + center, top + left),
 )[
   #diagram({
     node(
@@ -322,9 +321,11 @@ $
     fletcher.edge((1, -1), (-1, 1), roy[$"cod"(f)$], stroke: royal, label-side: left, label-pos: 10%, "<..>")
   })
 ][
-  #wrap-content(align: left + bottom, 물음표)[
-    quiver $Q$에서 #eme[$f$]가 #cri[$A$]에서 #cri[출발]해 #roy[$B$]에 #roy[도착]하는 간선이라면, #cya[반대 quiver $Q^"op"$]에서는 #roy[$B$]에서 #cri[출발]해 #cri[$A$]로 #roy[끝]나는 간선 #cya[$f^"op"$]가 되어요.
-  ]
+  quiver $Q$에서 #eme[$f$]가 #cri[$A$]에서 #cri[출발]해 #roy[$B$]에 #roy[도착]하는 간선이라면,
+
+  #cnt(물음표)
+
+  #cya[반대 quiver $Q^"op"$]에서는 #roy[$B$]에서 #cri[출발]해 #cri[$A$]로 #roy[끝]나는 간선 #cya[$f^"op"$]가 되어요.
 ]
 
 #pagebreak()
@@ -400,24 +401,22 @@ $
     #리얼이가
   ]
 
-  #align(center)[
-    // https://q.uiver.app/#r=typst&q=WzAsNixbMCwwLCJWIl0sWzEsMCwiRSJdLFswLDEsIlYnIl0sWzEsMSwiRSciXSxbMiwwLCJWIl0sWzIsMSwiViciXSxbMSw0LCJ0Il0sWzEsMCwicyIsMl0sWzEsMywiZl9FIl0sWzMsMiwicyciXSxbMyw1LCJ0JyIsMl0sWzQsNSwiZl9WIl0sWzAsMiwiZl9WIiwyXV0=
-    #diagram({
-      node((-1, 0), [#mag[$V$]])
-      node((0, 0), [#eme[$E$]])
-      node((-1, 1), [#mag[$V'$]])
-      node((0, 1), [#eme[$E'$]])
-      node((1, 0), [#mag[$V$]])
-      node((1, 1), [#mag[$V'$]])
-      edge((0, 0), (1, 0), [#roy[$t$]], label-side: left, stroke: royal)
-      edge((0, 0), (-1, 0), [#cri[$s$]], label-side: right, stroke: crimson)
-      edge((0, 0), (0, 1), [#eme[$f_E$]], label-side: left, stroke: emerald)
-      edge((0, 1), (-1, 1), [#cri[$s'$]], label-side: left, stroke: crimson)
-      edge((0, 1), (1, 1), [#roy[$t'$]], label-side: right, stroke: royal)
-      edge((1, 0), (1, 1), [#mag[$f_V$]], label-side: left, stroke: magenta)
-      edge((-1, 0), (-1, 1), [#mag[$f_V$]], label-side: right, stroke: magenta)
-    })
-  ]
+  // https://q.uiver.app/#r=typst&q=WzAsNixbMCwwLCJWIl0sWzEsMCwiRSJdLFswLDEsIlYnIl0sWzEsMSwiRSciXSxbMiwwLCJWIl0sWzIsMSwiViciXSxbMSw0LCJ0Il0sWzEsMCwicyIsMl0sWzEsMywiZl9FIl0sWzMsMiwicyciXSxbMyw1LCJ0JyIsMl0sWzQsNSwiZl9WIl0sWzAsMiwiZl9WIiwyXV0=
+  #cnt-diagram({
+    node((-1, 0), [#mag[$V$]])
+    node((0, 0), [#eme[$E$]])
+    node((-1, 1), [#mag[$V'$]])
+    node((0, 1), [#eme[$E'$]])
+    node((1, 0), [#mag[$V$]])
+    node((1, 1), [#mag[$V'$]])
+    edge((0, 0), (1, 0), [#roy[$t$]], label-side: left, stroke: royal)
+    edge((0, 0), (-1, 0), [#cri[$s$]], label-side: right, stroke: crimson)
+    edge((0, 0), (0, 1), [#eme[$f_E$]], label-side: left, stroke: emerald)
+    edge((0, 1), (-1, 1), [#cri[$s'$]], label-side: left, stroke: crimson)
+    edge((0, 1), (1, 1), [#roy[$t'$]], label-side: right, stroke: royal)
+    edge((1, 0), (1, 1), [#mag[$f_V$]], label-side: left, stroke: magenta)
+    edge((-1, 0), (-1, 1), [#mag[$f_V$]], label-side: right, stroke: magenta)
+  })
 ]
 
 == quiver 준동형 사상이 보존하는 정보
@@ -429,27 +428,25 @@ $
 
   quiver 준동형 사상은 #eme[간선]의 #cri[시작]과 #roy[끝]을 보존해요!
 
-  #align(center)[
-    // https://q.uiver.app/#r=typst&q=WzAsNCxbMCwwLCJBIl0sWzEsMCwiQiJdLFswLDEsImZfViAoQSkiXSxbMSwxLCJmX1YgKEIpIl0sWzAsMSwiZSJdLFsyLDMsImZfRSAoZSkiLDJdLFswLDIsIiIsMix7InN0eWxlIjp7ImJvZHkiOnsibmFtZSI6ImRhc2hlZCJ9fX1dLFsxLDMsIiIsMCx7InN0eWxlIjp7ImJvZHkiOnsibmFtZSI6ImRhc2hlZCJ9fX1dXQ==
-    #diagram({
-      node((-1, -1), [#cri[$A$]])
-      node((0, -1), [#roy[$B$]])
-      node((-1, 0), [#cri[$f_V (A)$]])
-      node((0, 0), [#roy[$f_V (B)$]])
-      edge((-1, -1), (0, -1), [#eme[$e$]], label-side: left, stroke: emerald, name: <e>)
-      edge((-1, 0), (0, 0), [#eme[$f_E (e)$]], label-side: right, stroke: emerald, name: <ee>)
-      fletcher.edge((-1, -1), (-1, 0), [#mag[$f_V$]], label-side: right, stroke: magenta, "~>")
-      fletcher.edge((0, -1), (0, 0), [#mag[$f_V$]], label-side: left, stroke: magenta, "~>")
-      fletcher.edge(
-        (rel: (0pt, -8pt), to: <e>),
-        (rel: (0pt, +8pt), to: <ee>),
-        [#eme[$f_E$]],
-        label-side: left,
-        stroke: emerald,
-        "=>",
-      )
-    })
-  ]
+  // https://q.uiver.app/#r=typst&q=WzAsNCxbMCwwLCJBIl0sWzEsMCwiQiJdLFswLDEsImZfViAoQSkiXSxbMSwxLCJmX1YgKEIpIl0sWzAsMSwiZSJdLFsyLDMsImZfRSAoZSkiLDJdLFswLDIsIiIsMix7InN0eWxlIjp7ImJvZHkiOnsibmFtZSI6ImRhc2hlZCJ9fX1dLFsxLDMsIiIsMCx7InN0eWxlIjp7ImJvZHkiOnsibmFtZSI6ImRhc2hlZCJ9fX1dXQ==
+  #cnt-diagram({
+    node((-1, -1), [#cri[$A$]])
+    node((0, -1), [#roy[$B$]])
+    node((-1, 0), [#cri[$f_V (A)$]])
+    node((0, 0), [#roy[$f_V (B)$]])
+    edge((-1, -1), (0, -1), [#eme[$e$]], label-side: left, stroke: emerald, name: <e>)
+    edge((-1, 0), (0, 0), [#eme[$f_E (e)$]], label-side: right, stroke: emerald, name: <ee>)
+    fletcher.edge((-1, -1), (-1, 0), [#mag[$f_V$]], label-side: right, stroke: magenta, "~>")
+    fletcher.edge((0, -1), (0, 0), [#mag[$f_V$]], label-side: left, stroke: magenta, "~>")
+    fletcher.edge(
+      (rel: (0pt, -8pt), to: <e>),
+      (rel: (0pt, +8pt), to: <ee>),
+      [#eme[$f_E$]],
+      label-side: left,
+      stroke: emerald,
+      "=>",
+    )
+  })
 
   #eme[$e$]가 #mag[정점] #cri[$A$]에서 시작해 #roy[$B$]로 끝나는 #eme[간선]이라면, #eme[$f_E (e)$]의 #cri[시작]은 #cri[$f_V (A)$]이고, #roy[끝]은 #roy[$f_V (B)$]가 돼요.
 ]
@@ -481,13 +478,46 @@ $
     edge((0, 1), (-1, 1), [#cri[$s'$]], label-side: left, stroke: crimson)
     edge((0, 1), (1, 1), [#roy[$t'$]], label-side: right, stroke: royal)
   }),
-  좋은비유네요,
+  box(inset: 6pt, 좋은비유네요),
   [
     두 quiver 준동형 사상 $(#mag[$f_V$], #eme[$f_E$])$, $(#mag[$f'_V$], #eme[$f'_E$])$의 #bur[#term[합성][composition]]은 각 함수끼리 #bur[합성]한 $(#mag[$f'_V compose f_V$], #eme[$f'_E compose f_E$])$로 정의돼요.
 
     안쪽의 사각형이 가환하니 바깥 사각형도 가환해요. 즉, 두 quiver 준동형 사상의 #bur[합성]은 또다시 quiver 준동형 사상이네요!
   ],
 )
+
+== 반변 quiver 준동형 사상
+
+quiver 준동형 사상은 #eme[간선]의 #cri[시작]과 #roy[끝]을 보존하지요. 이 순서를 #cya[뒤집은] 경우를 #cya[#term[반변 quiver 준동형 사상][contravariant quiver homomorphism]]이라고 해요.
+
+#grid(columns: (1fr, 1fr))[
+  // https://q.uiver.app/#r=typst&q=WzAsNCxbMCwwLCJBIl0sWzEsMCwiQiJdLFswLDEsImZfViAoQSkiXSxbMSwxLCJmX1YgKEIpIl0sWzAsMSwiZSJdLFsyLDMsImZfRSAoZSkiLDJdLFswLDIsIiIsMix7InN0eWxlIjp7ImJvZHkiOnsibmFtZSI6ImRhc2hlZCJ9fX1dLFsxLDMsIiIsMCx7InN0eWxlIjp7ImJvZHkiOnsibmFtZSI6ImRhc2hlZCJ9fX1dXQ==
+  #cnt-diagram({
+    node((-1, -1), [#cri[$A$]])
+    node((0, -1), [#roy[$B$]])
+    node((-1, 0), [#roy[$f_V (B)$]])
+    node((0, 0), [#cri[$f_V (A)$]])
+    edge((-1, -1), (0, -1), [#eme[$e$]], label-side: left, stroke: emerald, name: <e>)
+    edge((-1, 0), (0, 0), [#eme[$f_E (e)$]], label-side: right, stroke: emerald, name: <ee>)
+    fletcher.edge((-1, -1), (-1, 0), [#mag[$f_V$]], label-side: right, stroke: magenta, "~>")
+    fletcher.edge((0, -1), (0, 0), [#mag[$f_V$]], label-side: left, stroke: magenta, "~>")
+    fletcher.edge(
+      (rel: (0pt, -8pt), to: <e>),
+      (rel: (0pt, +8pt), to: <ee>),
+      [#eme[$f_E$]],
+      label-side: left,
+      stroke: emerald,
+      "=>",
+    )
+  })
+][
+  #wrap-content(align: left, box(inset: 6pt, 힝힝힝))[
+    $f$가 반변일 때 #eme[$e$]가 #mag[정점] #cri[$A$]에서 시작해 #roy[$B$]로 끝나는 #eme[간선]이라면,
+    \
+    \
+    #eme[$f_E (e)$]의 #cri[시작]은 #roy[$f_V (B)$]이고, #roy[끝]은 #cri[$f_V (A)$]가 되겠네요.
+  ]
+]
 
 == 범주
 
@@ -516,7 +546,7 @@ $
   #헉
 ]
 
-#align(center)[
+#cnt[
   // https://q.uiver.app/#r=typst&q=WzAsMixbMCwwLCJidWxsZXQiXSxbMiwwLCJidWxsZXQiXSxbMCwxLCJmIl1d
   #diagram({
     node((-1, 0), [$mark(mark(bullet, tag: #<dom>, color: crimson), tag: #<ob1>, color: magenta)$])
@@ -545,29 +575,27 @@ $
     #몰라
   ]
 
-  #align(center)[
-    // https://q.uiver.app/#r=typst&q=WzAsNSxbMCwwLCJidWxsZXQiXSxbMSwwLCJidWxsZXQiXSxbMiwwLCJidWxsZXQiXSxbMCwxLCJidWxsZXQiXSxbMiwxLCJidWxsZXQiXSxbMCwxLCJmIl0sWzEsMiwiZyJdLFszLDQsImcgY29tcG9zZSBmIl1d
-    #diagram({
-      node((-1, -1), [$bullet$])
-      node((0, -1), [$bullet$])
-      node((1, -1), [$bullet$])
-      node((-1, 0), [$bullet$])
-      node((1, 0), [$bullet$])
-      edge((-1, -1), (0, -1), [#cri[$f$]], label-side: left, stroke: crimson)
-      edge((0, -1), (1, -1), [#roy[$g$]], label-side: left, stroke: royal)
-      split-edge(
-        (-1, 0),
-        (1, 0),
-        crimson,
-        royal,
-        [$#roy[$g$] #bur[$compose$] #cri[$f$]$],
-        label-side: left,
-      )
+  // https://q.uiver.app/#r=typst&q=WzAsNSxbMCwwLCJidWxsZXQiXSxbMSwwLCJidWxsZXQiXSxbMiwwLCJidWxsZXQiXSxbMCwxLCJidWxsZXQiXSxbMiwxLCJidWxsZXQiXSxbMCwxLCJmIl0sWzEsMiwiZyJdLFszLDQsImcgY29tcG9zZSBmIl1d
+  #cnt-diagram({
+    node((-1, -1), [$bullet$])
+    node((0, -1), [$bullet$])
+    node((1, -1), [$bullet$])
+    node((-1, 0), [$bullet$])
+    node((1, 0), [$bullet$])
+    edge((-1, -1), (0, -1), [#cri[$f$]], label-side: left, stroke: crimson)
+    edge((0, -1), (1, -1), [#roy[$g$]], label-side: left, stroke: royal)
+    split-edge(
+      (-1, 0),
+      (1, 0),
+      crimson,
+      royal,
+      [$#roy[$g$] #bur[$compose$] #cri[$f$]$],
+      label-side: left,
+    )
 
-      fletcher.edge((-1, -1), (-1, 0), "=")
-      fletcher.edge((1, -1), (1, 0), "=")
-    })
-  ]
+    fletcher.edge((-1, -1), (-1, 0), "=")
+    fletcher.edge((1, -1), (1, 0), "=")
+  })
 ]
 
 #roy[끝]과 #cri[시작]이 겹쳐야 한다는 조건이 있어 함수는 아니네요.
@@ -581,34 +609,32 @@ $
     #에엣
   ]
 
-  #align(center)[
-    // https://q.uiver.app/#r=typst&q=WzAsNCxbMCwwLCJidWxsZXQiXSxbMSwwLCJidWxsZXQiXSxbMSwxLCJidWxsZXQiXSxbMiwxLCJidWxsZXQiXSxbMCwxLCJmIl0sWzEsMywiaCBjb21wb3NlIGciXSxbMCwyLCJnIGNvbXBvc2UgZiIsMl0sWzIsMywiaCIsMl0sWzEsMiwiZyIsMV1d
-    #diagram({
-      node((-1, 0), [$bullet$])
-      node((0, 0), [$bullet$])
-      node((0, 1), [$bullet$])
-      node((1, 1), [$bullet$])
-      edge((-1, 0), (0, 0), [#cri[$f$]], label-side: left, stroke: crimson)
-      split-edge(
-        (0, 0),
-        (1, 1),
-        royal,
-        emerald,
-        [$#eme[$h$] #bur[$compose$] #roy[$g$]$],
-        label-side: left,
-      )
-      split-edge(
-        (-1, 0),
-        (0, 1),
-        crimson,
-        royal,
-        [$#roy[$g$] #bur[$compose$] #cri[$f$]$],
-        label-side: right,
-      )
-      edge((0, 1), (1, 1), [#eme[$h$]], label-side: right, stroke: emerald)
-      edge((0, 0), (0, 1), [#roy[$g$]], label-side: center, stroke: royal)
-    })
-  ]
+  // https://q.uiver.app/#r=typst&q=WzAsNCxbMCwwLCJidWxsZXQiXSxbMSwwLCJidWxsZXQiXSxbMSwxLCJidWxsZXQiXSxbMiwxLCJidWxsZXQiXSxbMCwxLCJmIl0sWzEsMywiaCBjb21wb3NlIGciXSxbMCwyLCJnIGNvbXBvc2UgZiIsMl0sWzIsMywiaCIsMl0sWzEsMiwiZyIsMV1d
+  #cnt-diagram({
+    node((-1, 0), [$bullet$])
+    node((0, 0), [$bullet$])
+    node((0, 1), [$bullet$])
+    node((1, 1), [$bullet$])
+    edge((-1, 0), (0, 0), [#cri[$f$]], label-side: left, stroke: crimson)
+    split-edge(
+      (0, 0),
+      (1, 1),
+      royal,
+      emerald,
+      [$#eme[$h$] #bur[$compose$] #roy[$g$]$],
+      label-side: left,
+    )
+    split-edge(
+      (-1, 0),
+      (0, 1),
+      crimson,
+      royal,
+      [$#roy[$g$] #bur[$compose$] #cri[$f$]$],
+      label-side: right,
+    )
+    edge((0, 1), (1, 1), [#eme[$h$]], label-side: right, stroke: emerald)
+    edge((0, 0), (0, 1), [#roy[$g$]], label-side: center, stroke: royal)
+  })
 ]
 
 위 #ame[다이어그램]이 #pur[가환]한다는 말로 대신할 수 있겠네요!
@@ -622,20 +648,18 @@ $
     #허어
   ]
 
-  #align(center)[
-    // https://q.uiver.app/#r=typst&q=WzAsNCxbMCwwLCJidWxsZXQiXSxbMiwxLCJidWxsZXQiXSxbMSwwLCJBIl0sWzEsMSwiQSJdLFsyLDMsIjFfQSIsMV0sWzAsMiwiZiJdLFswLDMsImYiLDJdLFszLDEsImciLDJdLFsyLDEsImciXV0=
-    #diagram({
-      node((-1, 0), [$bullet$])
-      node((1, 1), [$bullet$])
-      node((0, 0), [#mag[$A$]])
-      node((0, 1), [#mag[$A$]])
-      edge((0, 0), (0, 1), [#sla[$1_A$]], label-side: center, stroke: slate)
-      edge((-1, 0), (0, 0), [#cri[$f$]], label-side: left, stroke: crimson)
-      edge((-1, 0), (0, 1), [#cri[$f$]], label-side: right, stroke: crimson)
-      edge((0, 1), (1, 1), [#roy[$g$]], label-side: right, stroke: royal)
-      edge((0, 0), (1, 1), [#roy[$g$]], label-side: left, stroke: royal)
-    })
-  ]
+  // https://q.uiver.app/#r=typst&q=WzAsNCxbMCwwLCJidWxsZXQiXSxbMiwxLCJidWxsZXQiXSxbMSwwLCJBIl0sWzEsMSwiQSJdLFsyLDMsIjFfQSIsMV0sWzAsMiwiZiJdLFswLDMsImYiLDJdLFszLDEsImciLDJdLFsyLDEsImciXV0=
+  #cnt-diagram({
+    node((-1, 0), [$bullet$])
+    node((1, 1), [$bullet$])
+    node((0, 0), [#mag[$A$]])
+    node((0, 1), [#mag[$A$]])
+    edge((0, 0), (0, 1), [#sla[$1_A$]], label-side: center, stroke: slate)
+    edge((-1, 0), (0, 0), [#cri[$f$]], label-side: left, stroke: crimson)
+    edge((-1, 0), (0, 1), [#cri[$f$]], label-side: right, stroke: crimson)
+    edge((0, 1), (1, 1), [#roy[$g$]], label-side: right, stroke: royal)
+    edge((0, 0), (1, 1), [#roy[$g$]], label-side: left, stroke: royal)
+  })
 ]
 
 #mag[대상 $A$]의 #sla[항등 사상 $1_A$]는 위 #ame[다이어그램]을 #pur[가환]하게 만드는 #eme[사상]이에요.
@@ -647,34 +671,30 @@ $
 #box(width: 100%)[
   #v(16pt)
 
-  #place(horizon + right)[
-    #흡
-  ]
+  #place(horizon + right, 흡)
 
-  #align(center)[
-    // https://q.uiver.app/#r=typst&q=WzAsMSxbMCwwLCJidWxsZXQiXSxbMCwwLCJhIiwwLHsiYW5nbGUiOi05MH1dLFswLDAsImIiLDAseyJhbmdsZSI6OTB9XV0=
-    #diagram({
-      node((0, 0), [#mag[$bullet$]])
-      edge(
-        (0, 0),
-        (0, 0),
-        [#eme[$a$]],
-        label-side: left,
-        stroke: emerald,
-        bend: 140deg,
-        loop-angle: 180deg,
-      )
-      edge(
-        (0, 0),
-        (0, 0),
-        [#eme[$b$]],
-        label-side: left,
-        stroke: emerald,
-        bend: 140deg,
-        loop-angle: 0deg,
-      )
-    })
-  ]
+  // https://q.uiver.app/#r=typst&q=WzAsMSxbMCwwLCJidWxsZXQiXSxbMCwwLCJhIiwwLHsiYW5nbGUiOi05MH1dLFswLDAsImIiLDAseyJhbmdsZSI6OTB9XV0=
+  #cnt-diagram({
+    node((0, 0), [#mag[$bullet$]])
+    edge(
+      (0, 0),
+      (0, 0),
+      [#eme[$a$]],
+      label-side: left,
+      stroke: emerald,
+      bend: 140deg,
+      loop-angle: 180deg,
+    )
+    edge(
+      (0, 0),
+      (0, 0),
+      [#eme[$b$]],
+      label-side: left,
+      stroke: emerald,
+      bend: 140deg,
+      loop-angle: 0deg,
+    )
+  })
 
   #v(16pt)
 ]
@@ -712,7 +732,6 @@ $
     },
   ),
   [
-
     #ame[$bold("Quiv")$]의 #mag[대상]은 모든 #mag[quiver]들이고, #eme[사상]은 #mag[quiver]들 간 #eme[quiver 준동형 사상]이에요.
 
     #sla[항등 사상]은 #sla[#term[항등함수][identity function]]로만 이루어진 #sla[$(1_V, 1_E)$]가 되겠지요!
@@ -754,7 +773,7 @@ $
     edge((0, 0), (0, 1), [$F_"Ob"$], label-side: right)
   })
 ][
-  #wrap-content(에휴쓰, align: bottom + right)[
+  #wrap-content(box(inset: 6pt, 에휴쓰), align: bottom + right)[
     $F$가 범주 $C$에서 $D$로 가는 함자일 때, $C$에서 대상 $A$의 항등 사상이라면 $F$에 의해 대응된 결과도 $F_"Ob" (A)$의 항등 사상이라는 소리지요.
     \
     즉, 왼쪽 다이어그램이 가환하겠네요!
@@ -770,20 +789,18 @@ $
 
   #v(20pt)
 
-  #align(center)[
-    // https://q.uiver.app/#r=typst&q=WzAsNSxbMCwwLCJidWxsZXQiXSxbMSwwLCJidWxsZXQiXSxbMiwwLCJidWxsZXQiXSxbMywwLCJidWxsZXQiXSxbNCwwLCJidWxsZXQiXSxbMCwxXSxbMSwyXSxbMiwzXSxbMyw0XV0=
-    #diagram({
-      node((-2, 0), mag[$bullet$])
-      node((-1, 0), mag[$bullet$])
-      node((0, 0), mag[$bullet$])
-      node((1, 0), mag[$bullet$])
-      node((2, 0), mag[$bullet$])
-      edge((-2, 0), (-1, 0), stroke: emerald)
-      edge((-1, 0), (0, 0), stroke: emerald)
-      edge((0, 0), (1, 0), stroke: emerald)
-      edge((1, 0), (2, 0), stroke: emerald)
-    })
-  ]
+  // https://q.uiver.app/#r=typst&q=WzAsNSxbMCwwLCJidWxsZXQiXSxbMSwwLCJidWxsZXQiXSxbMiwwLCJidWxsZXQiXSxbMywwLCJidWxsZXQiXSxbNCwwLCJidWxsZXQiXSxbMCwxXSxbMSwyXSxbMiwzXSxbMyw0XV0=
+  #cnt-diagram({
+    node((-2, 0), mag[$bullet$])
+    node((-1, 0), mag[$bullet$])
+    node((0, 0), mag[$bullet$])
+    node((1, 0), mag[$bullet$])
+    node((2, 0), mag[$bullet$])
+    edge((-2, 0), (-1, 0), stroke: emerald)
+    edge((-1, 0), (0, 0), stroke: emerald)
+    edge((0, 0), (1, 0), stroke: emerald)
+    edge((1, 0), (2, 0), stroke: emerald)
+  })
 
   #v(20pt)
 
@@ -791,11 +808,9 @@ $
 
   #v(20pt)
 
-  #align(center)[
-    #diagram({
-      node((0, 0), mag[$bullet$])
-    })
-  ]
+  #cnt-diagram({
+    node((0, 0), mag[$bullet$])
+  })
 
   #v(20pt)
 
@@ -813,51 +828,49 @@ $
     #ㄹㅇ
   ]
 
-  #align(center)[
-    #diagram(
-      spacing: (1.5em, 2.6em),
-      {
-        let cr = text(rgb("#e7000b"), $bullet$)
-        let cy = text(rgb("#efb100"), $bullet$)
-        let cg = text(rgb("#00a63e"), $bullet$)
-        let cb = text(rgb("#155dfc"), $bullet$)
-        let cp = text(rgb("#9810fa"), $bullet$)
+  #cnt-diagram(
+    spacing: (1.5em, 2.6em),
+    {
+      let cr = text(rgb("#e7000b"), $bullet$)
+      let cy = text(rgb("#efb100"), $bullet$)
+      let cg = text(rgb("#00a63e"), $bullet$)
+      let cb = text(rgb("#155dfc"), $bullet$)
+      let cp = text(rgb("#9810fa"), $bullet$)
 
-        // path p
-        node((-1, -0.4), cri[$p$])
-        node((-2, 0), cr)
-        node((-1, 0), cy)
-        node((0, 0), cg)
-        edge((-2, 0), (-1, 0), stroke: crimson)
-        edge((-1, 0), (0, 0), stroke: crimson)
+      // path p
+      node((-1, -0.4), cri[$p$])
+      node((-2, 0), cr)
+      node((-1, 0), cy)
+      node((0, 0), cg)
+      edge((-2, 0), (-1, 0), stroke: crimson)
+      edge((-1, 0), (0, 0), stroke: crimson)
 
-        // node((0.5, 0), bur[$multimap.double$])
+      // node((0.5, 0), bur[$multimap.double$])
 
-        // path q
-        node((2, -0.4), roy[$q$])
-        node((1, 0), cg)
-        node((2, 0), cb)
-        node((3, 0), cp)
-        edge((1, 0), (2, 0), stroke: royal)
-        edge((2, 0), (3, 0), stroke: royal)
+      // path q
+      node((2, -0.4), roy[$q$])
+      node((1, 0), cg)
+      node((2, 0), cb)
+      node((3, 0), cp)
+      edge((1, 0), (2, 0), stroke: royal)
+      edge((2, 0), (3, 0), stroke: royal)
 
-        // composition p o-o q
-        node((0.5, 0.6), [$#cri[$p$] #bur[$multimap.double$] #roy[$q$]$])
-        node((-1.5, 1), cr)
-        node((-0.5, 1), cy)
-        node((0.5, 1), cg)
-        node((1.5, 1), cb)
-        node((2.5, 1), cp)
-        edge((-1.5, 1), (-0.5, 1), stroke: crimson)
-        edge((-0.5, 1), (0.5, 1), stroke: crimson)
-        edge((0.5, 1), (1.5, 1), stroke: royal)
-        edge((1.5, 1), (2.5, 1), stroke: royal)
+      // composition p o-o q
+      node((0.5, 0.6), [$#cri[$p$] #bur[$multimap.double$] #roy[$q$]$])
+      node((-1.5, 1), cr)
+      node((-0.5, 1), cy)
+      node((0.5, 1), cg)
+      node((1.5, 1), cb)
+      node((2.5, 1), cp)
+      edge((-1.5, 1), (-0.5, 1), stroke: crimson)
+      edge((-0.5, 1), (0.5, 1), stroke: crimson)
+      edge((0.5, 1), (1.5, 1), stroke: royal)
+      edge((1.5, 1), (2.5, 1), stroke: royal)
 
-        fletcher.edge((-1, 0.3), (-0.5, 0.7), "=>")
-        fletcher.edge((2, 0.3), (1.5, 0.7), "=>")
-      },
-    )
-  ]
+      fletcher.edge((-1, 0.3), (-0.5, 0.7), "=>")
+      fletcher.edge((2, 0.3), (1.5, 0.7), "=>")
+    },
+  )
 ]
 
 #v(12pt)
